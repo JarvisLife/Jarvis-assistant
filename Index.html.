@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JARVIS</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #07111f;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .assistant {
+      padding: 30px;
+    }
+
+    h1 {
+      color: #55d9ff;
+      letter-spacing: 5px;
+    }
+
+    p {
+      color: #a8c4d8;
+    }
+
+    button {
+      background: #123b55;
+      color: white;
+      border: 1px solid #55d9ff;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="assistant">
+    <h1>JARVIS</h1>
+    <p>Твой личный AI-помощник</p>
+    <button>Начать общение</button>
+  </div>
+  <script>
+const button = document.querySelector("button");
+
+button.addEventListener("click", function() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Голосовое управление не поддерживается этим браузером");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "ru-RU";
+    recognition.interimResults = false;
+
+    button.textContent = "Слушаю тебя...";
+
+    recognition.onresult = function(event) {
+        const message = event.results[0][0].transcript;
+
+        button.textContent = "Ты сказала: " + message;
+
+        const speech = new SpeechSynthesisUtterance(
+            "Я тебя услышал. Ты сказала: " + message
+        );
+
+        speech.lang = "ru-RU";
+        speechSynthesis.speak(speech);
+    };
+
+    recognition.onerror = function(event) {
+    alert("Ошибка микрофона: " + event.error);
+    button.textContent = "Начать общение";
+};
+
+    recognition.onend = function() {
+        if (button.textContent === "Слушаю тебя...") {
+            button.textContent = "Начать общение";
+        }
+    };
+
+    recognition.start();
+});
+  </script>
+</body>
+</html>
